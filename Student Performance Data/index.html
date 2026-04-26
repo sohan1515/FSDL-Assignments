@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📊 Student Performance Dashboard</h1>
+            <p>Real-time visualization of marks, attendance, and progress</p>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="input-group">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter student name">
+            </div>
+            <div class="input-group">
+                <label for="marksInput">Marks (0-100):</label>
+                <input type="number" id="marksInput" min="0" max="100" placeholder="Marks">
+            </div>
+            <div class="input-group">
+                <label for="attendanceInput">Attendance (0-100):</label>
+                <input type="number" id="attendanceInput" min="0" max="100" placeholder="Attendance %">
+            </div>
+            <div class="input-group">
+                <label for="progressInput">Progress (0-100):</label>
+                <input type="number" id="progressInput" min="0" max="100" placeholder="Progress %">
+            </div>
+            <button id="addStudentBtn" class="btn btn-primary">Add Student</button>
+            <button id="loadSampleBtn" class="btn btn-secondary">Load Sample Data</button>
+            <button id="clearAllBtn" class="btn btn-danger">Clear All</button>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <label for="studentFilter">Filter by Student:</label>
+            <select id="studentFilter">
+                <option value="all">All Students</option>
+            </select>
+            <label for="chartTypeFilter">Chart Type:</label>
+            <select id="chartTypeFilter">
+                <option value="all">All Charts</option>
+                <option value="bar">Bar Chart</option>
+                <option value="line">Line Chart</option>
+                <option value="radar">Radar Chart</option>
+                <option value="pie">Pie Chart</option>
+            </select>
+        </div>
+
+        <!-- Statistics Summary -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p class="stat-value" id="totalStudents">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Marks</h3>
+                <p class="stat-value" id="avgMarks">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Attendance</h3>
+                <p class="stat-value" id="avgAttendance">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Progress</h3>
+                <p class="stat-value" id="avgProgress">0</p>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-grid">
+            <!-- Bar Chart: Marks vs Attendance -->
+            <div class="chart-container" id="barChartContainer">
+                <h2>Marks vs Attendance</h2>
+                <canvas id="barChart"></canvas>
+            </div>
+
+            <!-- Line Chart: Progress Trend -->
+            <div class="chart-container" id="lineChartContainer">
+                <h2>Progress Trend</h2>
+                <canvas id="lineChart"></canvas>
+            </div>
+
+            <!-- Radar Chart: Student Comparison -->
+            <div class="chart-container full-width" id="radarChartContainer">
+                <h2>Student Performance Comparison (Radar)</h2>
+                <canvas id="radarChart"></canvas>
+            </div>
+
+            <!-- Pie Chart: Performance Distribution -->
+            <div class="chart-container" id="pieChartContainer">
+                <h2>Performance Distribution</h2>
+                <canvas id="pieChart"></canvas>
+            </div>
+
+            <!-- Doughnut Chart: Attendance Distribution -->
+            <div class="chart-container" id="doughnutChartContainer">
+                <h2>Attendance Distribution</h2>
+                <canvas id="doughnutChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Student Data Table -->
+        <div class="table-section">
+            <h2>Student Data Table</h2>
+            <table id="studentTable" class="data-table">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Marks</th>
+                        <th>Attendance (%)</th>
+                        <th>Progress (%)</th>
+                        <th>Grade</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Dynamically populated -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

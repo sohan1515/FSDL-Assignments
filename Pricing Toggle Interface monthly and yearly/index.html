@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Toggle</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>MyApp</h1>
+            <button id="login-btn">Login</button>
+        </nav>
+    </header>
+    <div class="pricing-container">
+        <h1>Choose Your Plan</h1>
+        <div class="toggle-container">
+            <span>Monthly</span>
+            <input type="checkbox" id="toggle">
+            <label for="toggle" class="toggle-switch"></label>
+            <span>Yearly</span>
+        </div>
+        <div class="plans">
+            <div class="plan">
+                <h2>Free</h2>
+                <div class="price">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="0" data-yearly="0">0</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul>
+                    <li>Basic features</li>
+                    <li>Limited usage</li>
+                    <li>Community support</li>
+                </ul>
+                <button>Select Free</button>
+            </div>
+            <div class="plan">
+                <h2>Standard</h2>
+                <div class="price">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="15" data-yearly="150">15</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul>
+                    <li>All Free features</li>
+                    <li>Advanced analytics</li>
+                    <li>Email support</li>
+                </ul>
+                <button>Select Standard</button>
+            </div>
+            <div class="plan popular">
+                <h2>Premium</h2>
+                <div class="price">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="35" data-yearly="350">35</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul>
+                    <li>All Standard features</li>
+                    <li>Priority support</li>
+                    <li>Custom integrations</li>
+                </ul>
+                <button>Select Premium</button>
+            </div>
+            <div class="plan">
+                <h2>Ultimate</h2>
+                <div class="price">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="75" data-yearly="750">75</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul>
+                    <li>All Premium features</li>
+                    <li>Dedicated account manager</li>
+                    <li>White-label solution</li>
+                </ul>
+                <button>Select Ultimate</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq">
+            <div class="faq-item">
+                <button class="faq-question">What is included in the Free plan?</button>
+                <div class="faq-answer">
+                    <p>The Free plan includes basic features, limited usage, and community support.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I change my plan anytime?</button>
+                <div class="faq-answer">
+                    <p>Yes, you can upgrade or downgrade your plan at any time from your dashboard.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is there a discount for yearly payments?</button>
+                <div class="faq-answer">
+                    <p>Yes, paying yearly saves you money compared to monthly billing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="testimonials-container">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <p>"This service has transformed our business. Highly recommend!"</p>
+                <cite>- John Doe, CEO</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Easy to use and great value for money."</p>
+                <cite>- Jane Smith, Manager</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Outstanding support and features."</p>
+                <cite>- Bob Johnson, Developer</cite>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard" style="display: none;">
+        <div class="dashboard-container">
+            <h1>Welcome to Your Dashboard</h1>
+            <div class="dashboard-content">
+                <div class="plan-summary">
+                    <h2>Your Plan: <span id="selected-plan">None</span></h2>
+                    <p>Current billing: <span id="billing-cycle">Monthly</span></p>
+                </div>
+                <div class="usage-stats">
+                    <h3>Usage Statistics</h3>
+                    <div class="stat">
+                        <span>Storage Used: 2.5 GB / 10 GB</span>
+                        <div class="progress-bar"><div class="progress" style="width: 25%"></div></div>
+                    </div>
+                    <div class="stat">
+                        <span>API Calls: 850 / 1000</span>
+                        <div class="progress-bar"><div class="progress" style="width: 85%"></div></div>
+                    </div>
+                </div>
+                <div class="settings">
+                    <h3>Settings</h3>
+                    <button id="manage-billing">Manage Billing</button>
+                    <button id="upgrade-plan">Upgrade Plan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" id="switch-to-signup">Sign up</a></p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signup-form">
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Sign Up</button>
+            </form>
+            <p>Already have an account? <a href="#" id="switch-to-login">Login</a></p>
+        </div>
+    </div>
+
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Complete Payment</h2>
+            <form id="payment-form">
+                <input type="text" placeholder="Card Number" required>
+                <input type="text" placeholder="MM/YY" required>
+                <input type="text" placeholder="CVV" required>
+                <button type="submit">Pay Now</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 MyApp. All rights reserved.</p>
+        <nav>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact</a>
+        </nav>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

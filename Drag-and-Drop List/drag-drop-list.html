@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag-and-Drop List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .list-container {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            min-height: 300px;
+            padding: 15px;
+            background: #fafafa;
+        }
+
+        .list-item {
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: white;
+            border: 1px solid #e1e1e1;
+            border-radius: 4px;
+            cursor: move;
+            user-select: none;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .list-item:hover {
+            background: #f8f9fa;
+        }
+
+        .list-item.dragging {
+            opacity: 0.5;
+            transform: rotate(5deg);
+        }
+
+        .drag-handle {
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .item-text {
+            flex: 1;
+        }
+
+        .placeholder {
+            background: #d4edda;
+            border: 2px dashed #28a745;
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 4px;
+            visibility: hidden;
+            color: #155724;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .placeholder.show {
+            visibility: visible;
+        }
+
+        .instructions {
+            text-align: center;
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Drag-and-Drop List</h1>
+        <p class="instructions">Drag items to reorder them. Items can be moved anywhere in the list.</p>
+        <div class="list-container" id="sortable-list">
+            <!-- Items will be added here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Sample items for the drag-and-drop list
+        const items = [
+            'First item - drag me!',
+            'Second item',
+            'Third item',
+            'Fourth item',
+            'Fifth item - drag me too!'
+        ];
+
+        let draggedElement = null;
+        let placeholder = null;
+
+        // Create and display the list
+        function createList() {
+            const list = document.getElementById('sortable-list');
+            list.innerHTML = '';
+
+            // Create placeholder element (shown during drag)
+            placeholder = document.createElement('div');
+            placeholder.className = 'placeholder';
+            placeholder.innerHTML = '<span class="drag-handle">↕️</span><span class="item-text">Drop here</span>';
+
+            items.forEach((item, index) => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'list-item';
+                itemElement.draggable = true;
+                itemElement.dataset.index = index;
+
+                itemElement.innerHTML = `
+                    <span class="drag-handle">↕️</span>
+                    <span class="item-text">${item}</span>
+                `;
+
+                // Add drag event listeners
+                itemElement.addEventListener('dragstart', handleDragStart);
+                itemElement.addEventListener('dragend', handleDragEnd);
+                itemElement.addEventListener('dragover', handleDragOver);
+                itemElement.addEventListener('drop', handleDrop);
+
+                list.appendChild(itemElement);
+            });
+        }
+
+        function handleDragStart(e) {
+            draggedElement = e.target.closest('.list-item');
+            draggedElement.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/html', draggedElement.outerHTML);
+        }
+
+        function handleDragEnd(e) {
+            draggedElement.classList.remove('dragging');
+            draggedElement = null;
+
+            // Remove placeholder if it exists
+            if (placeholder.parentNode) {
+                placeholder.parentNode.removeChild(placeholder);
+            }
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+
+            const target = e.target.closest('.list-item');
+            if (target && target !== draggedElement) {
+                const rect = target.getBoundingClientRect();
+                const list = target.parentNode;
+
+                // Remove existing placeholder
+                if (placeholder.parentNode) {
+                    placeholder.parentNode.removeChild(placeholder);
+                }
+
+                // Insert placeholder based on mouse position
+                if (e.clientY < rect.top + rect.height / 2) {
+                    // Insert before target
+                    list.insertBefore(placeholder, target);
+                } else {
+                    // Insert after target
+                    list.insertBefore(placeholder, target.nextSibling);
+                }
+
+                placeholder.classList.add('show');
+            }
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+
+            if (draggedElement && placeholder.parentNode) {
+                const list = placeholder.parentNode;
+
+                // Remove dragged element from its current position
+                draggedElement.parentNode.removeChild(draggedElement);
+
+                // Insert dragged element at placeholder position
+                list.insertBefore(draggedElement, placeholder);
+
+                // Remove placeholder
+                list.removeChild(placeholder);
+
+                // Update the items array to reflect new order
+                const newItems = [];
+                const listItems = list.querySelectorAll('.list-item');
+                listItems.forEach(item => {
+                    const index = parseInt(item.dataset.index);
+                    newItems.push(items[index]);
+                });
+
+                // Update the global items array
+                items.splice(0, items.length, ...newItems);
+
+                console.log('New order:', items);
+            }
+        }
+
+        // Initialize the list
+        createList();
+    </script>
+</body>
+</html>

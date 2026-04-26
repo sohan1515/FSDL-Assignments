@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Registrations - {{ event.name }}{% endblock %}
+
+{% block content %}
+<div class="registrations-container">
+    <div class="registrations-header">
+        <h1>Registrations for {{ event.name }}</h1>
+        <p class="registrations-count">Total Registrations: {{ registrations|length }}/{{ event.capacity }}</p>
+    </div>
+    
+    <div class="registrations-actions">
+        <a href="{{ url_for('view_event', event_id=event.id) }}" class="btn btn-secondary">Back to Event</a>
+    </div>
+    
+    {% if registrations %}
+        <div class="registrations-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Company</th>
+                        <th>Registered</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for registration in registrations %}
+                    <tr>
+                        <td>{{ registration.name }}</td>
+                        <td>{{ registration.email }}</td>
+                        <td>{{ registration.phone or 'N/A' }}</td>
+                        <td>{{ registration.company or 'N/A' }}</td>
+                        <td>{{ registration.registered_at.strftime('%b %d, %Y') }}</td>
+                        <td>
+                            <span class="status-badge status-{{ registration.status }}">
+                                {{ registration.status.capitalize() }}
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <form method="post" 
+                                  action="{{ url_for('delete_registration', registration_id=registration.id) }}"
+                                  style="display: inline;"
+                                  onsubmit="return confirm('Remove this registration?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="export-section">
+            <button onclick="exportToCSV()" class="btn btn-info">📥 Export to CSV</button>
+        </div>
+    {% else %}
+        <p class="no-registrations">No registrations yet.</p>
+    {% endif %}
+</div>
+
+<script>
+function exportToCSV() {
+    const rows = [];
+    const table = document.querySelector('.registrations-table table');
+    
+    // Get header
+    const headers = [];
+    table.querySelectorAll('thead th').forEach(th => {
+        if (th.textContent !== 'Actions') {
+            headers.push(th.textContent.trim());
+        }
+    });
+    rows.push(headers.join(','));
+    
+    // Get body rows
+    table.querySelectorAll('tbody tr').forEach(tr => {
+        const cells = [];
+        tr.querySelectorAll('td').forEach((td, index) => {
+            if (index < tr.children.length - 1) { // Skip Actions column
+                cells.push('"' + td.textContent.trim().replace(/"/g, '""') + '"');
+            }
+        });
+        rows.push(cells.join(','));
+    });
+    
+    // Download
+    const csv = rows.join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '{{ event.name }}-registrations.csv';
+    a.click();
+}
+</script>
+
+{% endblock %}

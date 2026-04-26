@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Image Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn {
+            padding: 12px 28px;
+            border: 2px solid white;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .filter-btn.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 250px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .gallery-category {
+            font-size: 0.9em;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            width: fit-content;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            position: relative;
+            background: white;
+            padding: 0;
+            border-radius: 15px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-image {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+        }
+
+        .modal-info {
+            padding: 30px;
+        }
+
+        .modal-info h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .modal-info p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2em;
+            color: #667eea;
+            cursor: pointer;
+            background: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .close-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            font-size: 1.3em;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 20px;
+            border: 2px solid white;
+            border-radius: 50px;
+            font-size: 1em;
+            background: rgba(255, 255, 255, 0.9);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2em;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .view-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            border-radius: 50px;
+        }
+
+        .view-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .view-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* List view */
+        .gallery.list-view {
+            grid-template-columns: 1fr;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .gallery.list-view .gallery-item {
+            display: flex;
+            height: auto;
+        }
+
+        .gallery.list-view img {
+            width: 200px;
+            height: 200px;
+            min-width: 200px;
+        }
+
+        .gallery.list-view .gallery-overlay {
+            position: relative;
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.3);
+            flex: 1;
+        }
+
+        /* Image info badge */
+        .image-counter {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Modal enhancements */
+        .modal-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-favorite {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-favorite:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        .btn-favorite.favorited {
+            background: #ff4757;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn-download {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+
+        .btn-share {
+            background: #00b4d8;
+            color: white;
+        }
+
+        .btn-share:hover {
+            background: #0096c7;
+            transform: scale(1.05);
+        }
+
+        .rating {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .star {
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .star:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .star.filled {
+            color: #ffd700;
+        }
+
+        .star.empty {
+            color: #ddd;
+        }
+
+        .favorites-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .favorites-section h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .favorites-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .favorites-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .animation-enter {
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 15px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .filter-buttons {
+                gap: 10px;
+            }
+
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+
+            .gallery-item {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 12px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .header p {
+                font-size: 0.95em;
+            }
+
+            .gallery-item {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🖼️ Image Gallery</h1>
+            <p>Explore amazing images by category</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Images</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+            <button class="filter-btn" data-filter="city">City</button>
+            <button class="filter-btn" data-filter="animals">Animals</button>
+            <button class="filter-btn" data-filter="technology">Technology</button>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search images by title or description...">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="view-toggle">
+                <button class="view-btn active" id="gridViewBtn" title="Grid View">⊞ Grid</button>
+                <button class="view-btn" id="listViewBtn" title="List View">≡ List</button>
+            </div>
+            <div class="image-counter">
+                <span id="imageCount">12</span> images
+            </div>
+        </div>
+
+        <!-- Favorites Section -->
+        <div class="favorites-section">
+            <h3>❤️ My Favorites</h3>
+            <button class="favorites-btn" id="viewFavoritesBtn">View Favorites (<span id="favoriteCount">0</span>)</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery" id="gallery">
+            <!-- Gallery items will be generated by JavaScript -->
+        </div>
+
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults" style="display: none;">
+            No images found in this category.
+        </div>
+    </div>
+
+    <!-- Modal for Full View -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeBtn">&times;</button>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <div class="modal-info">
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription"></p>
+                
+                <!-- Rating System -->
+                <div class="rating" id="ratingContainer">
+                    <span style="color: #666; margin-right: 10px;">Rate this image:</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="modal-controls">
+                    <button class="btn-action btn-favorite" id="favBtn">❤️ Add to Favorites</button>
+                    <button class="btn-action btn-download" id="downloadBtn">⬇️ Download</button>
+                    <button class="btn-action btn-share" id="shareBtn">📤 Share</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample image data with categories
+        const galleryData = [
+            {
+                id: 1,
+                title: "Mountain Peak",
+                category: "nature",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
+                description: "Beautiful snow-covered mountain peaks reaching towards the sky. A serene and majestic landscape that captures the essence of nature's grandeur.",
+                rating: 0
+            },
+            {
+                id: 2,
+                title: "Forest Stream",
+                category: "nature",
+                image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=300&fit=crop",
+                description: "A peaceful stream flowing through a lush green forest. The sound of flowing water and chirping birds creates a tranquil atmosphere.",
+                rating: 0
+            },
+            {
+                id: 3,
+                title: "City Lights",
+                category: "city",
+                image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=300&fit=crop",
+                description: "The vibrant lights of the city skyline at night. A mesmerizing display of urban energy and architectural wonder.",
+                rating: 0
+            },
+            {
+                id: 4,
+                title: "Downtown Streets",
+                category: "city",
+                image: "https://images.unsplash.com/photo-1480681033195-be8b89adc6d1?w=400&h=300&fit=crop",
+                description: "Busy downtown streets filled with life and energy. The hustle and bustle of urban living captured in a single frame.",
+                rating: 0
+            },
+            {
+                id: 5,
+                title: "Wild Lion",
+                category: "animals",
+                image: "https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?w=400&h=300&fit=crop",
+                description: "The majestic king of the jungle. A powerful portrait of nature's most regal creature in its natural habitat.",
+                rating: 0
+            },
+            {
+                id: 6,
+                title: "Ocean Whale",
+                category: "animals",
+                image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&h=300&fit=crop",
+                description: "A magnificent whale breaching in the ocean. A rare and spectacular moment capturing the beauty of marine life.",
+                rating: 0
+            },
+            {
+                id: 7,
+                title: "Tech Innovation",
+                category: "technology",
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop",
+                description: "Cutting-edge technology and innovation. The future is being built today through groundbreaking advancements.",
+                rating: 0
+            },
+            {
+                id: 8,
+                title: "Digital Network",
+                category: "technology",
+                image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop",
+                description: "Connected digital networks powering our world. A visual representation of modern connectivity and communication.",
+                rating: 0
+            },
+            {
+                id: 9,
+                title: "Sunset Valley",
+                category: "nature",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
+                description: "Golden hour light painting the valley in warm colors. A breathtaking moment as the sun dips below the horizon.",
+                rating: 0
+            },
+            {
+                id: 10,
+                title: "Urban Park",
+                category: "city",
+                image: "https://images.unsplash.com/photo-1487730116645-74489c95b41b?w=400&h=300&fit=crop",
+                description: "Green space in the heart of the city. A peaceful oasis where nature and urban life coexist in harmony.",
+                rating: 0
+            },
+            {
+                id: 11,
+                title: "Bird in Flight",
+                category: "animals",
+                image: "https://images.unsplash.com/photo-1444464666175-1fcc7f52aff5?w=400&h=300&fit=crop",
+                description: "A graceful bird soaring through the sky. A symbol of freedom and the endless possibilities of nature.",
+                rating: 0
+            },
+            {
+                id: 12,
+                title: "AI Assistant",
+                category: "technology",
+                image: "https://images.unsplash.com/photo-1677442d019cecf8978b51a41bd210a45?w=400&h=300&fit=crop",
+                description: "Artificial intelligence and machine learning. The future of technology is here, revolutionizing our world.",
+                rating: 0
+            }
+        ];
+
+        // DOM Elements
+        const gallery = document.getElementById('gallery');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('modal');
+        const closeBtn = document.getElementById('closeBtn');
+        const noResults = document.getElementById('noResults');
+        const searchInput = document.getElementById('searchInput');
+        const gridViewBtn = document.getElementById('gridViewBtn');
+        const listViewBtn = document.getElementById('listViewBtn');
+        const viewFavoritesBtn = document.getElementById('viewFavoritesBtn');
+        const imageCounter = document.getElementById('imageCount');
+
+        // State management
+        let currentFilter = 'all';
+        let currentView = 'grid';
+        let currentItems = galleryData;
+        let currentModalItem = null;
+        let favorites = JSON.parse(localStorage.getItem('galleryFavorites')) || [];
+
+        // Initialize gallery
+        function initGallery() {
+            loadFavorites();
+            updateFavoriteCount();
+            renderGallery(galleryData);
+        }
+
+        // Render gallery items
+        function renderGallery(items) {
+            gallery.innerHTML = '';
+            currentItems = items;
+            updateImageCounter();
+            
+            if (items.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            noResults.style.display = 'none';
+            gallery.className = currentView === 'list' ? 'gallery list-view' : 'gallery';
+            
+            items.forEach((item, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item animation-enter';
+                galleryItem.style.animationDelay = `${index * 0.05}s`;
+                
+                const isFavorited = favorites.includes(item.id);
+                
+                galleryItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">${item.title}</div>
+                        <div class="gallery-category">${item.category}${isFavorited ? ' ❤️' : ''}</div>
+                    </div>
+                `;
+                
+                galleryItem.addEventListener('click', () => openModal(item));
+                gallery.appendChild(galleryItem);
+            });
+        }
+
+        // Update image counter
+        function updateImageCounter() {
+            imageCounter.textContent = currentItems.length;
+        }
+
+        // Filter gallery by category
+        function filterGallery(category) {
+            currentFilter = category;
+            applyFiltersAndSearch();
+        }
+
+        // Search functionality
+        function searchGallery(searchTerm) {
+            applyFiltersAndSearch();
+        }
+
+        // Apply both filter and search
+        function applyFiltersAndSearch() {
+            let filtered = galleryData;
+
+            // Apply category filter
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(item => item.category === currentFilter);
+            }
+
+            // Apply search filter
+            const searchTerm = searchInput.value.toLowerCase();
+            if (searchTerm) {
+                filtered = filtered.filter(item => 
+                    item.title.toLowerCase().includes(searchTerm) ||
+                    item.description.toLowerCase().includes(searchTerm) ||
+                    item.category.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            renderGallery(filtered);
+        }
+
+        // Open modal
+        function openModal(item) {
+            currentModalItem = item;
+            document.getElementById('modalImage').src = item.image;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDescription').textContent = item.description;
+            
+            // Render rating stars
+            renderRating(item.id);
+            
+            // Update favorite button
+            updateFavoriteButton();
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentModalItem = null;
+        }
+
+        // Rating system
+        function renderRating(itemId) {
+            const ratingContainer = document.getElementById('ratingContainer');
+            ratingContainer.innerHTML = '<span style="color: #666; margin-right: 10px;">Rate this image:</span>';
+            
+            for (let i = 1; i <= 5; i++) {
+                const star = document.createElement('span');
+                star.className = 'star';
+                star.textContent = '⭐';
+                
+                const item = galleryData.find(img => img.id === itemId);
+                if (item && i <= item.rating) {
+                    star.classList.add('filled');
+                } else {
+                    star.classList.add('empty');
+                    star.style.opacity = '0.4';
+                }
+                
+                star.addEventListener('click', () => setRating(itemId, i));
+                star.addEventListener('mouseover', () => {
+                    for (let j = 1; j <= i; j++) {
+                        ratingContainer.children[j].style.opacity = '1';
+                    }
+                    for (let j = i + 1; j <= 5; j++) {
+                        ratingContainer.children[j].style.opacity = '0.4';
+                    }
+                });
+                
+                ratingContainer.appendChild(star);
+            }
+        }
+
+        function setRating(itemId, rating) {
+            const item = galleryData.find(img => img.id === itemId);
+            if (item) {
+                item.rating = rating;
+                renderRating(itemId);
+            }
+        }
+
+        // Favorite functionality
+        function toggleFavorite() {
+            if (!currentModalItem) return;
+            
+            const index = favorites.indexOf(currentModalItem.id);
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(currentModalItem.id);
+            }
+            
+            saveFavorites();
+            updateFavoriteButton();
+            updateFavoriteCount();
+            renderGallery(currentItems);
+        }
+
+        function updateFavoriteButton() {
+            const favBtn = document.getElementById('favBtn');
+            if (!currentModalItem) return;
+            
+            if (favorites.includes(currentModalItem.id)) {
+                favBtn.classList.add('favorited');
+                favBtn.textContent = '❤️ Remove from Favorites';
+            } else {
+                favBtn.classList.remove('favorited');
+                favBtn.textContent = '❤️ Add to Favorites';
+            }
+        }
+
+        function saveFavorites() {
+            localStorage.setItem('galleryFavorites', JSON.stringify(favorites));
+        }
+
+        function loadFavorites() {
+            favorites = JSON.parse(localStorage.getItem('galleryFavorites')) || [];
+        }
+
+        function updateFavoriteCount() {
+            document.getElementById('favoriteCount').textContent = favorites.length;
+        }
+
+        // Download functionality
+        function downloadImage() {
+            if (!currentModalItem) return;
+            
+            const link = document.createElement('a');
+            link.href = currentModalItem.image;
+            link.download = `${currentModalItem.title}.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show feedback
+            const downloadBtn = document.getElementById('downloadBtn');
+            const originalText = downloadBtn.textContent;
+            downloadBtn.textContent = '✓ Downloaded!';
+            setTimeout(() => {
+                downloadBtn.textContent = originalText;
+            }, 2000);
+        }
+
+        // Share functionality
+        function shareImage() {
+            if (!currentModalItem) return;
+            
+            const text = `Check out this amazing image: ${currentModalItem.title}! 🖼️`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: currentModalItem.title,
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback: copy to clipboard
+                const url = `${window.location.href}?image=${currentModalItem.id}`;
+                navigator.clipboard.writeText(url).then(() => {
+                    const shareBtn = document.getElementById('shareBtn');
+                    const originalText = shareBtn.textContent;
+                    shareBtn.textContent = '✓ Copied!';
+                    setTimeout(() => {
+                        shareBtn.textContent = originalText;
+                    }, 2000);
+                });
+            }
+        }
+
+        // View favorites
+        function viewFavorites() {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            
+            const favoritedItems = galleryData.filter(item => favorites.includes(item.id));
+            
+            if (favoritedItems.length === 0) {
+                alert('No favorites yet! ❤️ Add some images to your favorites.');
+                renderGallery(galleryData);
+                filterBtns[0].classList.add('active');
+            } else {
+                renderGallery(favoritedItems);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Event listeners for filter buttons
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                filterGallery(btn.dataset.filter);
+            });
+        });
+
+        // Search input
+        searchInput.addEventListener('input', searchGallery);
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                searchGallery();
+            }
+        });
+
+        // View toggle
+        gridViewBtn.addEventListener('click', () => {
+            currentView = 'grid';
+            gridViewBtn.classList.add('active');
+            listViewBtn.classList.remove('active');
+            renderGallery(currentItems);
+        });
+
+        listViewBtn.addEventListener('click', () => {
+            currentView = 'list';
+            listViewBtn.classList.add('active');
+            gridViewBtn.classList.remove('active');
+            renderGallery(currentItems);
+        });
+
+        // Favorites button
+        viewFavoritesBtn.addEventListener('click', viewFavorites);
+
+        // Modal controls
+        document.getElementById('favBtn').addEventListener('click', toggleFavorite);
+        document.getElementById('downloadBtn').addEventListener('click', downloadImage);
+        document.getElementById('shareBtn').addEventListener('click', shareImage);
+
+        // Close button
+        closeBtn.addEventListener('click', closeModal);
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Initialize on page load
+        window.addEventListener('load', initGallery);
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+     <section class="dashboard-head" aria-labelledby="page-title">
+       <div>
+         <p class="eyebrow">Weekly forecast</p>
+         <h1 id="page-title">Weather Dashboard</h1>
+         <p class="summary">A seven-day view of temperature, rainfall, humidity, and sky conditions.</p>
+       </div>
+       <div class="location-selector">
+         <label for="location-select">Location:</label>
+         <select id="location-select">
+           <option value="40.7128,-74.0060">New York, NY</option>
+           <option value="34.0522,-118.2437">Los Angeles, CA</option>
+           <option value="41.8781,-87.6298">Chicago, IL</option>
+           <option value="29.7604,-95.3698">Houston, TX</option>
+           <option value="33.4484,-112.0740">Phoenix, AZ</option>
+           <option value="37.7749,-122.4194">San Francisco, CA</option>
+           <option value="47.6062,-122.3321">Seattle, WA</option>
+           <option value="32.7157,-117.1611">San Diego, CA</option>
+           <option value="39.9526,-75.1652">Philadelphia, PA</option>
+           <option value="38.9072,-77.0369">Washington, DC</option>
+           <option value="25.7617,-80.1918">Miami, FL</option>
+           <option value="29.4241,-98.4936">San Antonio, TX</option>
+           <option value="30.2672,-97.7431">Austin, TX</option>
+           <option value="33.7490,-84.3880">Atlanta, GA</option>
+           <option value="41.4993,-81.6956">Akron, OH</option>
+         </select>
+       </div>
+       <div class="current-card" aria-label="Current weather summary">
+         <span class="sun-icon" aria-hidden="true"></span>
+         <div>
+           <p class="current-temp">72&deg;F</p>
+           <p class="current-meta">Partly cloudy now</p>
+         </div>
+       </div>
+     </section>
+
+    <section class="stats-grid" aria-label="Weather highlights">
+      <article class="metric">
+        <span>Avg temp</span>
+        <strong id="avg-temp">--</strong>
+      </article>
+      <article class="metric">
+        <span>Total rain</span>
+        <strong id="total-rain">--</strong>
+      </article>
+      <article class="metric">
+        <span>Avg humidity</span>
+        <strong id="avg-humidity">--</strong>
+      </article>
+      <article class="metric">
+        <span>Best day</span>
+        <strong id="best-day">--</strong>
+      </article>
+    </section>
+
+    <section class="chart-grid" aria-label="Weekly weather charts">
+      <article class="panel wide">
+        <div class="panel-head">
+          <div>
+            <h2>Temperature Trend</h2>
+            <p>Daily highs and lows in Fahrenheit</p>
+          </div>
+          <span class="badge">Line</span>
+        </div>
+        <div class="chart-wrap">
+          <svg id="line-chart" viewBox="0 0 760 320" role="img" aria-labelledby="line-title line-desc">
+            <title id="line-title">Line chart of weekly temperatures</title>
+            <desc id="line-desc">Daily high and low temperatures from Monday through Sunday.</desc>
+          </svg>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Rainfall</h2>
+            <p>Expected precipitation by day</p>
+          </div>
+          <span class="badge rain">Bar</span>
+        </div>
+        <div class="chart-wrap compact">
+          <svg id="bar-chart" viewBox="0 0 520 320" role="img" aria-labelledby="bar-title bar-desc">
+            <title id="bar-title">Bar chart of rainfall</title>
+            <desc id="bar-desc">Daily rainfall in inches from Monday through Sunday.</desc>
+          </svg>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Condition Mix</h2>
+            <p>Share of the week by sky condition</p>
+          </div>
+          <span class="badge sky">Pie</span>
+        </div>
+        <div class="pie-layout">
+          <svg id="pie-chart" viewBox="0 0 260 260" role="img" aria-labelledby="pie-title pie-desc">
+            <title id="pie-title">Pie chart of weekly sky conditions</title>
+            <desc id="pie-desc">Percentage of sunny, cloudy, rainy, and stormy days.</desc>
+          </svg>
+          <div id="pie-legend" class="legend" aria-label="Pie chart legend"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="forecast-strip" aria-label="Daily forecast cards" id="forecast-strip"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

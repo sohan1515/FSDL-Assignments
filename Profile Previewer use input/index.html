@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Profile Previewer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48cae4 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            width: 45%;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            transform: scale(1.02);
+        }
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .profile-card {
+            border: none;
+            padding: 40px;
+            background: linear-gradient(135deg, #a8e6cf 0%, #ffd3a5 50%, #ffb3ba 100%);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+        }
+        .profile-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 4px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+        .avatar:hover {
+            border-color: white;
+            transform: rotate(5deg);
+        }
+        .name {
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            transition: color 0.3s ease;
+        }
+        .bio {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            line-height: 1.5;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            transition: color 0.3s ease;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Profile Form</h2>
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+            <label for="bio">Bio:</label>
+            <textarea id="bio" rows="4" placeholder="Enter your bio"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="avatar">Upload Avatar:</label>
+            <input type="file" id="avatar" accept="image/*">
+        </div>
+    </div>
+    <div class="container">
+        <h2>Profile Preview</h2>
+        <div class="profile-card">
+            <img id="preview-avatar" class="avatar" src="" alt="Avatar" onerror="this.src='https://via.placeholder.com/150'">
+            <div class="name" id="preview-name"></div>
+            <div class="bio" id="preview-bio"></div>
+        </div>
+    </div>
+    <script>
+        // Get form elements
+        const nameInput = document.getElementById('name');
+        const bioInput = document.getElementById('bio');
+        const avatarInput = document.getElementById('avatar');
+
+        // Get preview elements
+        const previewName = document.getElementById('preview-name');
+        const previewBio = document.getElementById('preview-bio');
+        const previewAvatar = document.getElementById('preview-avatar');
+
+        // Function to update preview
+        function updatePreview() {
+            previewName.textContent = nameInput.value || 'Your Name';
+            previewBio.textContent = bioInput.value || 'Your bio will appear here.';
+            updateAvatar();
+        }
+
+        // Function to update avatar
+        function updateAvatar() {
+            if (avatarInput.files && avatarInput.files[0]) {
+                const file = avatarInput.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewAvatar.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                previewAvatar.src = 'https://via.placeholder.com/150';
+            }
+        }
+
+        // Add event listeners for real-time updates
+        nameInput.addEventListener('input', updatePreview);
+        bioInput.addEventListener('input', updatePreview);
+        avatarInput.addEventListener('change', updateAvatar);
+
+        // Initial update
+        updatePreview();
+    </script>
+</body>
+</html>

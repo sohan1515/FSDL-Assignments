@@ -1,0 +1,75 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Alice Johnson",
+      "marks": 85,
+      "attendance": 92,
+      "progress": 88,
+      "notes": "Excellent overall performance"
+    },
+    {
+      "id": 2,
+      "name": "Bob Smith",
+      "marks": 78,
+      "attendance": 85,
+      "progress": 75,
+      "notes": "Average performer, needs improvement in progress"
+    },
+    {
+      "id": 3,
+      "name": "Charlie Brown",
+      "marks": 92,
+      "attendance": 95,
+      "progress": 94,
+      "notes": "Outstanding student, consistently excellent"
+    },
+    {
+      "id": 4,
+      "name": "Diana Prince",
+      "marks": 88,
+      "attendance": 88,
+      "progress": 86,
+      "notes": "Very good performer with consistent results"
+    },
+    {
+      "id": 5,
+      "name": "Evan Davis",
+      "marks": 75,
+      "attendance": 78,
+      "progress": 72,
+      "notes": "Below average, needs support in studies"
+    },
+    {
+      "id": 6,
+      "name": "Fiona Green",
+      "marks": 95,
+      "attendance": 98,
+      "progress": 96,
+      "notes": "Top performer in class"
+    },
+    {
+      "id": 7,
+      "name": "George Miller",
+      "marks": 80,
+      "attendance": 82,
+      "progress": 79,
+      "notes": "Consistent average performer"
+    },
+    {
+      "id": 8,
+      "name": "Hannah Lee",
+      "marks": 87,
+      "attendance": 90,
+      "progress": 85,
+      "notes": "Good performer with strong attendance"
+    }
+  ],
+  "metadata": {
+    "createdDate": "2026-04-26",
+    "totalStudents": 8,
+    "averageMarks": 85.0,
+    "averageAttendance": 89.0,
+    "averageProgress": 84.4
+  }
+}

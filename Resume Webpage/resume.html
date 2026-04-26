@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+            background-color: #ffffff;
+            color: #333;
+        }
+        body.dark-mode {
+            background-color: #2c2c2c;
+            color: #f0f0f0;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #2c3e50;
+            transition: color 0.3s;
+        }
+        body.dark-mode h1 {
+            color: #f0f0f0;
+        }
+        section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        section:hover {
+            background-color: #f9f9f9;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        body.dark-mode section:hover {
+            background-color: #3c3c3c;
+            box-shadow: 0 4px 8px rgba(255,255,255,0.1);
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            transition: color 0.3s;
+        }
+        body.dark-mode h2 {
+            color: #f0f0f0;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 10px;
+            padding: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        li:hover {
+            background-color: #e0e0e0;
+        }
+        body.dark-mode li:hover {
+            background-color: #4c4c4c;
+        }
+        .toggle-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .toggle-btn:hover {
+            background-color: #2980b9;
+        }
+        button {
+            padding: 8px 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2ecc71;
+        }
+        .project-details {
+            display: none;
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+        .project-details.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-btn" onclick="window.print()" style="right: 140px;">Print Resume</button>
+    <button class="toggle-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+    <header>
+        <h1 contenteditable="true">Your Name</h1>
+    </header>
+
+    <section id="objective">
+        <h2>Objective</h2>
+        <p contenteditable="true">A motivated software engineer seeking opportunities to apply technical skills and contribute to innovative projects in a dynamic environment.</p>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <ul>
+            <li contenteditable="true"><strong>Bachelor of Science in Computer Science</strong> - XYZ University, 2020 - 2024</li>
+            <li contenteditable="true"><strong>High School Diploma</strong> - ABC High School, 2016 - 2020</li>
+        </ul>
+        <button onclick="addEducation()">Add Education</button>
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <ul>
+            <li contenteditable="true">Programming Languages: JavaScript, Python, Java</li>
+            <li contenteditable="true">Web Technologies: HTML, CSS, React</li>
+            <li contenteditable="true">Tools: Git, Docker, Jenkins</li>
+            <li contenteditable="true">Soft Skills: Problem Solving, Team Collaboration</li>
+        </ul>
+        <button onclick="addSkill()">Add Skill</button>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <ul>
+            <li onclick="toggleDetails(this)">
+                <strong contenteditable="true">E-commerce Website</strong>
+                <div class="project-details" contenteditable="true">Built a full-stack web application using React and Node.js for online shopping. Features include user authentication, product catalog, shopping cart, and payment integration.</div>
+            </li>
+            <li onclick="toggleDetails(this)">
+                <strong contenteditable="true">Data Analysis Tool</strong>
+                <div class="project-details" contenteditable="true">Developed a Python script to analyze large datasets and generate reports. Utilized libraries like Pandas and Matplotlib for data processing and visualization.</div>
+            </li>
+            <li onclick="toggleDetails(this)">
+                <strong contenteditable="true">Mobile App</strong>
+                <div class="project-details" contenteditable="true">Created a cross-platform mobile application using Flutter for task management. Includes features like task creation, editing, notifications, and cloud synchronization.</div>
+            </li>
+        </ul>
+        <button onclick="addProject()">Add Project</button>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Information</h2>
+        <ul>
+            <li contenteditable="true"><a href="mailto:your.email@example.com" style="color: inherit; text-decoration: none;">Email: your.email@example.com</a></li>
+            <li contenteditable="true">Phone: (123) 456-7890</li>
+            <li contenteditable="true"><a href="https://linkedin.com/in/yourprofile" target="_blank" style="color: inherit; text-decoration: none;">LinkedIn: linkedin.com/in/yourprofile</a></li>
+            <li contenteditable="true">Address: 123 Main St, City, State, ZIP</li>
+        </ul>
+    </section>
+
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        function toggleDetails(element) {
+            const details = element.querySelector('.project-details');
+            details.classList.toggle('show');
+        }
+
+        function addEducation() {
+            const education = prompt("Enter new education (e.g., Degree - Institution, Year):");
+            if (education) {
+                const ul = document.querySelector('#education ul');
+                const li = document.createElement('li');
+                li.contentEditable = true;
+                li.textContent = education;
+                ul.appendChild(li);
+            }
+        }
+
+        function addSkill() {
+            const skill = prompt("Enter new skill:");
+            if (skill) {
+                const ul = document.querySelector('#skills ul');
+                const li = document.createElement('li');
+                li.contentEditable = true;
+                li.textContent = skill;
+                ul.appendChild(li);
+            }
+        }
+
+        function addProject() {
+            const title = prompt("Project title:");
+            const details = prompt("Project details:");
+            if (title && details) {
+                const ul = document.querySelector('#projects ul');
+                const li = document.createElement('li');
+                li.onclick = function() { toggleDetails(this); };
+                li.innerHTML = `<strong contenteditable="true">${title}</strong><div class="project-details" contenteditable="true">${details}</div>`;
+                ul.appendChild(li);
+            }
+        }
+    </script>
+</body>
+</html>

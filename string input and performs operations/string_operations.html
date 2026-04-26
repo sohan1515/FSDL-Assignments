@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Operations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e7e7e7;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>String Operations</h1>
+    <input type="text" id="inputString" placeholder="Enter a string">
+    <br>
+    <button onclick="reverseString()">Reverse</button>
+    <button onclick="toUpperCase()">Uppercase</button>
+    <button onclick="toLowerCase()">Lowercase</button>
+    <button onclick="getLength()">Length</button>
+    <div class="result" id="result"></div>
+
+    <script>
+        function reverseString() {
+            const str = document.getElementById('inputString').value;
+            document.getElementById('result').innerText = 'Reversed: ' + str.split('').reverse().join('');
+        }
+        function toUpperCase() {
+            const str = document.getElementById('inputString').value;
+            document.getElementById('result').innerText = 'Uppercase: ' + str.toUpperCase();
+        }
+        function toLowerCase() {
+            const str = document.getElementById('inputString').value;
+            document.getElementById('result').innerText = 'Lowercase: ' + str.toLowerCase();
+        }
+        function getLength() {
+            const str = document.getElementById('inputString').value;
+            document.getElementById('result').innerText = 'Length: ' + str.length;
+        }
+    </script>
+</body>
+</html>

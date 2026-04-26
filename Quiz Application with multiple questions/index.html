@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div id="startForm">
+            <h1>Quiz Application</h1>
+            <label for="nameInput">Enter your name:</label>
+            <input type="text" id="nameInput" required>
+            <button id="startBtn">Start Quiz</button>
+        </div>
+        <div id="quiz" style="display: none;">
+            <h1>Quiz Application</h1>
+            <div id="timer">Time remaining: <span id="time">10:00</span></div>
+            <div id="progressContainer"><div id="progressBar"></div></div>
+            <form id="quizForm">
+            <div class="question" data-category="Geography">
+                <p class="category">Geography</p>
+                <h3>What is the capital of France?</h3>
+                <label><input type="radio" name="q1" value="Paris"> Paris</label><br>
+                <label><input type="radio" name="q1" value="London"> London</label><br>
+                <label><input type="radio" name="q1" value="Berlin"> Berlin</label><br>
+                <label><input type="radio" name="q1" value="Madrid"> Madrid</label>
+            </div>
+            <div class="question" data-category="Science">
+                <p class="category">Science</p>
+                <h3>Which planet is known as the Red Planet?</h3>
+                <label><input type="radio" name="q2" value="Venus"> Venus</label><br>
+                <label><input type="radio" name="q2" value="Mars"> Mars</label><br>
+                <label><input type="radio" name="q2" value="Jupiter"> Jupiter</label><br>
+                <label><input type="radio" name="q2" value="Saturn"> Saturn</label>
+            </div>
+            <div class="question" data-category="Math">
+                <p class="category">Math</p>
+                <h3>What is 2 + 2?</h3>
+                <label><input type="radio" name="q3" value="3"> 3</label><br>
+                <label><input type="radio" name="q3" value="4"> 4</label><br>
+                <label><input type="radio" name="q3" value="5"> 5</label><br>
+                <label><input type="radio" name="q3" value="6"> 6</label>
+            </div>
+            <div class="question" data-category="Literature">
+                <p class="category">Literature</p>
+                <h3>Who wrote 'To Kill a Mockingbird'?</h3>
+                <label><input type="radio" name="q4" value="Harper Lee"> Harper Lee</label><br>
+                <label><input type="radio" name="q4" value="Mark Twain"> Mark Twain</label><br>
+                <label><input type="radio" name="q4" value="J.K. Rowling"> J.K. Rowling</label><br>
+                <label><input type="radio" name="q4" value="Ernest Hemingway"> Ernest Hemingway</label>
+            </div>
+            <div class="question" data-category="Geography">
+                <p class="category">Geography</p>
+                <h3>What is the largest ocean on Earth?</h3>
+                <label><input type="radio" name="q5" value="Atlantic"> Atlantic</label><br>
+                <label><input type="radio" name="q5" value="Indian"> Indian</label><br>
+                <label><input type="radio" name="q5" value="Pacific"> Pacific</label><br>
+                <label><input type="radio" name="q5" value="Arctic"> Arctic</label>
+            </div>
+            <button type="button" id="submitBtn">Review Answers</button>
+            </form>
+        </div>
+        <div id="review" style="display: none;">
+            <h2>Review Your Answers</h2>
+            <div id="reviewContent"></div>
+            <button id="finalSubmit">Submit Quiz</button>
+            <button id="backBtn">Go Back</button>
+        </div>
+        <div id="result" style="display: none;">
+            <h2>Your Score: <span id="score"></span>/5</h2>
+            <h3>Quiz History</h3>
+            <div id="history"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

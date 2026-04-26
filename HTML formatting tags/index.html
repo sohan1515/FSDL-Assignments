@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Formatting Tags Glossary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        #search {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .example {
+            font-family: monospace;
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .tag {
+            color: #007bff;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        .example-cell {
+            cursor: pointer;
+            position: relative;
+        }
+        .rendered {
+            display: none;
+            background-color: #e9ecef;
+            padding: 4px;
+            border-radius: 3px;
+            margin-top: 4px;
+        }
+        .code {
+            font-family: monospace;
+            background-color: #f8f9fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .toggle-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .toggle-btn:hover {
+            opacity: 1;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #e3f2fd;
+            transition: background-color 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTML Formatting Tags Glossary</h1>
+    <input type="text" id="search" placeholder="Search tags, descriptions, or examples...">
+    <table id="glossary-table">
+        <thead>
+            <tr>
+                <th>Tag</th>
+                <th>Description</th>
+                <th>Example</th>
+            </tr>
+        </thead>
+        <tbody id="table-body">
+            <tr>
+                <td class="tag">&lt;b&gt;</td>
+                <td>Defines bold text.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;b&gt;This is bold&lt;/b&gt;</div>
+                    <div class="rendered"><b>This is bold</b></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;i&gt;</td>
+                <td>Defines italic text.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;i&gt;This is italic&lt;/i&gt;</div>
+                    <div class="rendered"><i>This is italic</i></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;u&gt;</td>
+                <td>Defines underlined text.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;u&gt;This is underlined&lt;/u&gt;</div>
+                    <div class="rendered"><u>This is underlined</u></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;strong&gt;</td>
+                <td>Defines important text (displayed in bold).</td>
+                <td class="example-cell">
+                    <div class="code">&lt;strong&gt;This is strong&lt;/strong&gt;</div>
+                    <div class="rendered"><strong>This is strong</strong></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;em&gt;</td>
+                <td>Defines emphasized text (displayed in italic).</td>
+                <td class="example-cell">
+                    <div class="code">&lt;em&gt;This is emphasized&lt;/em&gt;</div>
+                    <div class="rendered"><em>This is emphasized</em></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;mark&gt;</td>
+                <td>Defines marked or highlighted text.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;mark&gt;This is marked&lt;/mark&gt;</div>
+                    <div class="rendered"><mark>This is marked</mark></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;small&gt;</td>
+                <td>Defines smaller text.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;small&gt;This is small&lt;/small&gt;</div>
+                    <div class="rendered"><small>This is small</small></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;del&gt;</td>
+                <td>Defines deleted (strikethrough) text.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;del&gt;This is deleted&lt;/del&gt;</div>
+                    <div class="rendered"><del>This is deleted</del></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;ins&gt;</td>
+                <td>Defines inserted (underlined) text.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;ins&gt;This is inserted&lt;/ins&gt;</div>
+                    <div class="rendered"><ins>This is inserted</ins></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;sub&gt;</td>
+                <td>Defines subscripted text.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;sub&gt;This is sub&lt;/sub&gt;</div>
+                    <div class="rendered"><sub>This is sub</sub></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;sup&gt;</td>
+                <td>Defines superscripted text.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;sup&gt;This is sup&lt;/sup&gt;</div>
+                    <div class="rendered"><sup>This is sup</sup></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;code&gt;</td>
+                <td>Defines a piece of computer code.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;code&gt;console.log('Hello')&lt;/code&gt;</div>
+                    <div class="rendered"><code>console.log('Hello')</code></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;kbd&gt;</td>
+                <td>Defines keyboard input.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;kbd&gt;Ctrl + C&lt;/kbd&gt;</div>
+                    <div class="rendered"><kbd>Ctrl + C</kbd></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;samp&gt;</td>
+                <td>Defines sample output from a computer program.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;samp&gt;Sample output&lt;/samp&gt;</div>
+                    <div class="rendered"><samp>Sample output</samp></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;var&gt;</td>
+                <td>Defines a variable.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;var&gt;x&lt;/var&gt;</div>
+                    <div class="rendered"><var>x</var></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;cite&gt;</td>
+                <td>Defines the title of a work.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;cite&gt;Cite this&lt;/cite&gt;</div>
+                    <div class="rendered"><cite>Cite this</cite></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;abbr&gt;</td>
+                <td>Defines an abbreviation or acronym.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;</div>
+                    <div class="rendered"><abbr title="HyperText Markup Language">HTML</abbr></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;dfn&gt;</td>
+                <td>Defines a definition term.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;dfn&gt;HTML&lt;/dfn&gt;</div>
+                    <div class="rendered"><dfn>HTML</dfn></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;q&gt;</td>
+                <td>Defines a short quotation.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;q&gt;This is a quote&lt;/q&gt;</div>
+                    <div class="rendered"><q>This is a quote</q></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+            <tr>
+                <td class="tag">&lt;blockquote&gt;</td>
+                <td>Defines a section that is quoted from another source.</td>
+                <td class="example-cell">
+                    <div class="code">&lt;blockquote&gt;This is a blockquote&lt;/blockquote&gt;</div>
+                    <div class="rendered"><blockquote>This is a blockquote</blockquote></div>
+                    <button class="toggle-btn">Toggle</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        const searchInput = document.getElementById('search');
+        const tableBody = document.getElementById('table-body');
+        const rows = tableBody.getElementsByTagName('tr');
+
+        searchInput.addEventListener('input', function() {
+            const filter = searchInput.value.toLowerCase();
+            for (let i = 0; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                let match = false;
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].textContent.toLowerCase().indexOf(filter) > -1) {
+                        match = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = match ? '' : 'none';
+            }
+        });
+
+        // Add toggle functionality for examples
+        const toggleButtons = document.querySelectorAll('.toggle-btn');
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const cell = this.parentElement;
+                const codeDiv = cell.querySelector('.code');
+                const renderedDiv = cell.querySelector('.rendered');
+                if (codeDiv.style.display === 'none') {
+                    codeDiv.style.display = 'block';
+                    renderedDiv.style.display = 'none';
+                    this.textContent = 'Rendered';
+                } else {
+                    codeDiv.style.display = 'none';
+                    renderedDiv.style.display = 'block';
+                    this.textContent = 'Code';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

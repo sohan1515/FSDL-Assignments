@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Layout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>📝 My Tech Blog</h1>
+            <div class="header-controls">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search posts...">
+                    <button>🔍</button>
+                </div>
+                <button class="dark-mode-toggle" title="Toggle Dark Mode">🌙</button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active">Home</a></li>
+                <li><a href="#" class="nav-link">About</a></li>
+                <li><a href="#" class="nav-link">Categories</a></li>
+                <li><a href="#" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <aside>
+            <div class="sidebar-widget author-widget">
+                <h3>👤 About Author</h3>
+                <div class="author-info">
+                    <img src="https://i.pravatar.cc/150?img=1" alt="Author" class="author-avatar">
+                    <h4>Sarah Developer</h4>
+                    <p>Full-stack developer passionate about web technologies and teaching.</p>
+                    <div class="author-stats">
+                        <div class="stat">
+                            <span class="stat-number">45</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">12K</span>
+                            <span class="stat-label">Followers</span>
+                        </div>
+                    </div>
+                    <button class="follow-btn">Follow</button>
+                </div>
+            </div>
+            
+            <div class="sidebar-widget">
+                <h3>📚 Categories</h3>
+                <ul class="category-list">
+                    <li><a href="#">Web Design</a></li>
+                    <li><a href="#">JavaScript</a></li>
+                    <li><a href="#">CSS Tips</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-widget">
+                <h3>⭐ Popular Posts</h3>
+                <ul class="popular-list">
+                    <li><a href="#">Learn CSS Grid</a></li>
+                    <li><a href="#">Flexbox Guide</a></li>
+                    <li><a href="#">JavaScript Basics</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-widget">
+                <h3>📧 Newsletter</h3>
+                <p class="newsletter-text">Get weekly tips delivered to your inbox</p>
+                <input type="email" placeholder="Your email" class="email-input">
+                <button class="subscribe-btn">Subscribe</button>
+                <p class="newsletter-note">✓ No spam, unsubscribe anytime</p>
+            </div>
+        </aside>
+        
+        <article>
+            <div class="featured-section">
+                <h2>⭐ Featured Post</h2>
+                <div class="featured-post">
+                    <div class="featured-header">
+                        <span class="category-tag featured-tag">CSS</span>
+                        <span class="featured-badge">🔥 Trending</span>
+                    </div>
+                    <h3>Creating Modern Blog Layouts with CSS Grid</h3>
+                    <div class="featured-meta">
+                        <span class="read-time">📖 8 min read</span>
+                        <span class="views">👁️ 2.5K views</span>
+                    </div>
+                    <p>Learn how to create responsive and modern blog layouts using CSS Grid. This comprehensive guide covers all the essentials you need to know.</p>
+                </div>
+            </div>
+            
+            <div class="post-card">
+                <div class="post-header">
+                    <span class="category-tag">CSS</span>
+                    <span class="date">April 26, 2026</span>
+                </div>
+                <div class="post-meta">
+                    <span class="read-time">📖 8 min</span>
+                    <span class="views">👁️ 2.5K</span>
+                    <span class="likes">❤️ 124</span>
+                </div>
+                <h2>Creating Modern Blog Layouts with CSS Grid</h2>
+                <p>Learn how to create responsive and modern blog layouts using CSS Grid. This comprehensive guide covers all the essentials you need to know.</p>
+                <div class="post-tags">
+                    <span class="tag">#CSS</span>
+                    <span class="tag">#Grid</span>
+                    <span class="tag">#Layout</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn like-btn" title="Like this post">❤️ Like</button>
+                    <button class="action-btn share-btn" title="Share this post">📤 Share</button>
+     !-- Back to Top Button -->
+    <button class="back-to-top" title="Back to Top">⬆️</button>
+    
+    <!-- Share Modal -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-content">
+            <h3>Share This Post</h3>
+            <div class="share-options">
+                <button class="share-option twitter">𝕏 Twitter</button>
+                <button class="share-option facebook">f Facebook</button>
+                <button class="share-option linkedin">in LinkedIn</button>
+                <button class="share-option copy">🔗 Copy Link</button>
+            </div>
+            <button class="close-modal">✕ Close</button>
+        </div>
+    </div>
+    
+    <               <button class="action-btn bookmark-btn" title="Bookmark this post">🔖 Save</button>
+                </div>
+                <button class="read-more">Read More →</button>
+            </div>
+            
+            <div class="post-card">
+                <div class="post-header">
+                    <span class="category-tag javascript">JavaScript</span>
+                    <span class="date">April 25, 2026</span>
+                </div>
+                <div class="post-meta">
+                    <span class="read-time">📖 12 min</span>
+                    <span class="views">👁️ 3.1K</span>
+                    <span class="likes">❤️ 287</span>
+                </div>
+                <h2>JavaScript Tips & Tricks You Should Know</h2>
+                <p>Discover useful JavaScript techniques that will make your code cleaner, faster, and more maintainable. From closures to async/await.</p>
+                <div class="post-tags">
+                    <span class="tag">#JavaScript</span>
+                    <span class="tag">#Tips</span>
+                    <span class="tag">#Coding</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn like-btn" title="Like this post">❤️ Like</button>
+                    <button class="action-btn share-btn" title="Share this post">📤 Share</button>
+                    <button class="action-btn bookmark-btn" title="Bookmark this post">🔖 Save</button>
+                </div>
+                <button class="read-more">Read More →</button>
+            </div>
+            
+            <div class="post-card">
+                <div class="post-header">
+                    <span class="category-tag design">Design</span>
+                    <span class="date">April 24, 2026</span>
+                </div>
+                <div class="post-meta">
+                    <span class="read-time">📖 10 min</span>
+                    <span class="views">👁️ 1.8K</span>
+                    <span class="likes">❤️ 156</span>
+                </div>
+                <h2>Responsive Web Design Best Practices</h2>
+                <p>Master the art of creating websites that look great on all devices. Learn mobile-first design principles and media queries.</p>
+                <div class="post-tags">
+                    <span class="tag">#Design</span>
+                    <span class="tag">#Responsive</span>
+                    <span class="tag">#UX</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn like-btn" title="Like this post">❤️ Like</button>
+                    <button class="action-btn share-btn" title="Share this post">📤 Share</button>
+                    <button class="action-btn bookmark-btn" title="Bookmark this post">🔖 Save</button>
+                </div>
+                <button class="read-more">Read More →</button>
+            </div>
+            
+            <div class="load-more-section">
+                <button class="load-more-btn">Load More Posts</button>
+            </div>
+        </article>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About</h4>
+                <p>A blog dedicated to web development and design.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow</h4>
+                <ul class="social-links">
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 My Tech Blog. All rights reserved.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

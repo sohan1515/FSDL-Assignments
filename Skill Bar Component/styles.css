@@ -1,0 +1,262 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+  overflow-x: hidden;
+}
+
+header {
+  background-color: #2d2d2d;
+  color: #f0f0f0;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+main {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #252526;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+section {
+  margin-bottom: 30px;
+}
+
+h2 {
+  color: #61dafb;
+  border-bottom: 2px solid #61dafb;
+  padding-bottom: 10px;
+}
+
+form {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: 1fr 1fr 1fr;
+  background-color: #3c3c3c;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+label {
+  font-weight: bold;
+  color: #cccccc;
+}
+
+input, select {
+  padding: 10px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background-color: #2d2d2d;
+  color: #f0f0f0;
+}
+
+button {
+  padding: 12px;
+  background-color: #007acc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #005999;
+  transform: translateY(-2px);
+}
+
+#filters-section {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: #3c3c3c;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.folder {
+  margin-bottom: 20px;
+  border: 2px solid #555;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #2d2d2d;
+}
+
+.folder-header {
+  background-color: #3c3c3c;
+  padding: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.3s;
+}
+
+.folder-header:hover {
+  background-color: #4c4c4c;
+}
+
+.folder-icon {
+  font-size: 24px;
+  margin-right: 10px;
+}
+
+.folder-name {
+  font-weight: bold;
+  font-size: 18px;
+  color: #61dafb;
+}
+
+.folder-count {
+  margin-left: auto;
+  color: #cccccc;
+  font-size: 14px;
+}
+
+.folder-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.folder-content.open {
+  max-height: 1000px;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #444;
+  transition: background-color 0.3s;
+}
+
+.skill-item:hover {
+  background-color: #3c3c3c;
+}
+
+.skill-icon {
+  font-size: 20px;
+  margin-right: 15px;
+  color: #ffd700;
+}
+
+.skill-details {
+  flex-grow: 1;
+}
+
+.skill-name {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.skill-bar-mini {
+  width: 150px;
+  height: 8px;
+  background-color: #555;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.skill-bar-fill-mini {
+  height: 100%;
+  background: linear-gradient(90deg, #61dafb, #21b4c6);
+  transition: width 0.5s ease;
+}
+
+.skill-percentage {
+  font-size: 12px;
+  color: #cccccc;
+}
+
+.skill-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn, .delete-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.edit-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #218838;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+}
+
+.skill-bar-full {
+  display: none;
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #1e1e1e;
+  border-radius: 8px;
+}
+
+.skill-bar-full.open {
+  display: block;
+}
+
+.skill-bar-container {
+  width: 100%;
+  height: 25px;
+  background-color: #555;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #61dafb, #21b4c6);
+  transition: width 0.5s ease;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #f0f0f0;
+}
+
+#stats {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #3c3c3c;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #1e1e1e;
+  color: #cccccc;
+  border-top: 1px solid #444;
+}

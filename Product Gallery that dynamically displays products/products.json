@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Headphones",
+    "price": 99.99,
+    "image": "https://via.placeholder.com/300x200?text=Headphones",
+    "description": "High-quality wireless headphones with noise cancellation."
+  },
+  {
+    "id": 2,
+    "name": "Smartphone Case",
+    "price": 19.99,
+    "image": "https://via.placeholder.com/300x200?text=Phone+Case",
+    "description": "Durable and stylish case for your smartphone."
+  },
+  {
+    "id": 3,
+    "name": "Laptop Stand",
+    "price": 49.99,
+    "image": "https://via.placeholder.com/300x200?text=Laptop+Stand",
+    "description": "Ergonomic laptop stand for better posture and cooling."
+  },
+  {
+    "id": 4,
+    "name": "Bluetooth Speaker",
+    "price": 79.99,
+    "image": "https://via.placeholder.com/300x200?text=Speaker",
+    "description": "Portable Bluetooth speaker with excellent sound quality."
+  },
+  {
+    "id": 5,
+    "name": "USB Cable",
+    "price": 9.99,
+    "image": "https://via.placeholder.com/300x200?text=USB+Cable",
+    "description": "High-speed USB charging cable for your devices."
+  },
+  {
+    "id": 6,
+    "name": "Mouse Pad",
+    "price": 14.99,
+    "image": "https://via.placeholder.com/300x200?text=Mouse+Pad",
+    "description": "Smooth mouse pad with anti-slip base."
+  },
+  {
+    "id": 7,
+    "name": "External Hard Drive",
+    "price": 129.99,
+    "image": "https://via.placeholder.com/300x200?text=Hard+Drive",
+    "description": "1TB external hard drive for data storage."
+  },
+  {
+    "id": 8,
+    "name": "Webcam",
+    "price": 59.99,
+    "image": "https://via.placeholder.com/300x200?text=Webcam",
+    "description": "HD webcam for video calls and streaming."
+  },
+  {
+    "id": 9,
+    "name": "Keyboard",
+    "price": 89.99,
+    "image": "https://via.placeholder.com/300x200?text=Keyboard",
+    "description": "Mechanical keyboard with RGB lighting."
+  },
+  {
+    "id": 10,
+    "name": "Monitor",
+    "price": 199.99,
+    "image": "https://via.placeholder.com/300x200?text=Monitor",
+    "description": "24-inch Full HD monitor for work and gaming."
+  },
+  {
+    "id": 11,
+    "name": "Printer",
+    "price": 149.99,
+    "image": "https://via.placeholder.com/300x200?text=Printer",
+    "description": "Wireless all-in-one printer for home office."
+  },
+  {
+    "id": 12,
+    "name": "Router",
+    "price": 79.99,
+    "image": "https://via.placeholder.com/300x200?text=Router",
+    "description": "High-speed Wi-Fi router for home networking."
+  },
+  {
+    "id": 13,
+    "name": "Power Bank",
+    "price": 39.99,
+    "image": "https://via.placeholder.com/300x200?text=Power+Bank",
+    "description": "Portable power bank with fast charging."
+  },
+  {
+    "id": 14,
+    "name": "Smart Watch",
+    "price": 249.99,
+    "image": "https://via.placeholder.com/300x200?text=Smart+Watch",
+    "description": "Fitness tracking smartwatch with GPS."
+  },
+  {
+    "id": 15,
+    "name": "Tablet",
+    "price": 299.99,
+    "image": "https://via.placeholder.com/300x200?text=Tablet",
+    "description": "10-inch tablet for entertainment and productivity."
+  },
+  {
+    "id": 16,
+    "name": "Headset",
+    "price": 69.99,
+    "image": "https://via.placeholder.com/300x200?text=Headset",
+    "description": "Gaming headset with surround sound."
+  }
+]

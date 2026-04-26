@@ -1,0 +1,168 @@
+:root {
+    --bg-color: #f4f4f4;
+    --container-bg: white;
+    --text-color: #333;
+    --note-bg: #f8f9fa;
+    --completed-color: #6c757d;
+    --input-border: #ddd;
+    --add-btn: #28a745;
+    --add-btn-hover: #218838;
+    --delete-btn: #dc3545;
+    --delete-btn-hover: #c82333;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark {
+    --bg-color: #121212;
+    --container-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --note-bg: #2c2c2c;
+    --completed-color: #888;
+    --input-border: #555;
+    --add-btn: #4caf50;
+    --add-btn-hover: #45a049;
+    --delete-btn: #f44336;
+    --delete-btn-hover: #da190b;
+}
+
+.container {
+    background-color: var(--container-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    transition: background-color 0.3s;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin: 0;
+    color: var(--text-color);
+}
+
+#themeToggle {
+    padding: 8px 12px;
+    background-color: var(--add-btn);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#themeToggle:hover {
+    background-color: var(--add-btn-hover);
+}
+
+.note-input {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+#noteInput {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 4px 0 0 4px;
+    font-size: 16px;
+    background-color: var(--container-bg);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.search-input {
+    margin-bottom: 20px;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    font-size: 16px;
+    background-color: var(--container-bg);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+#addBtn {
+    padding: 10px 15px;
+    background-color: var(--add-btn);
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+#addBtn:hover {
+    background-color: var(--add-btn-hover);
+}
+
+#notesList {
+    list-style-type: none;
+    padding: 0;
+}
+
+#notesList li {
+    background-color: var(--note-bg);
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s;
+}
+
+#notesList li.completed .note-text {
+    text-decoration: line-through;
+    color: var(--completed-color);
+}
+
+.completed-checkbox {
+    margin-right: 10px;
+}
+
+.note-text {
+    flex: 1;
+    margin-right: 10px;
+    outline: none;
+    color: var(--text-color);
+}
+
+.delete-btn {
+    background-color: var(--delete-btn);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.delete-btn:hover {
+    background-color: var(--delete-btn-hover);
+}

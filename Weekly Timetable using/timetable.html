@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Timetable</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .editable {
+            cursor: text;
+        }
+        .buttons {
+            margin-bottom: 20px;
+        }
+        button {
+            margin-right: 10px;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Weekly Timetable</h1>
+    <div class="buttons">
+        <button id="saveBtn">Save</button>
+        <button id="loadBtn">Load</button>
+        <button id="printBtn">Print</button>
+    </div>
+    <table id="timetable">
+        <tr>
+            <th>Time</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Saturday</th>
+            <th>Sunday</th>
+        </tr>
+        <tr>
+            <td class="time">8:00 - 9:00</td>
+            <td>Morning Exercise</td>
+            <td>Breakfast</td>
+            <td>Morning Exercise</td>
+            <td>Breakfast</td>
+            <td>Morning Exercise</td>
+            <td>Relax</td>
+            <td>Relax</td>
+        </tr>
+        <tr>
+            <td class="time">9:00 - 10:00</td>
+            <td rowspan="2">Team Meeting</td>
+            <td>Study</td>
+            <td>Work on Project</td>
+            <td rowspan="2">Client Call</td>
+            <td>Study</td>
+            <td rowspan="3">Hiking</td>
+            <td rowspan="2">Brunch</td>
+        </tr>
+        <tr>
+            <td class="time">10:00 - 11:00</td>
+            <td>Study</td>
+            <td>Work on Project</td>
+            <td>Study</td>
+        </tr>
+        <tr>
+            <td class="time">11:00 - 12:00</td>
+            <td>Break</td>
+            <td>Break</td>
+            <td>Break</td>
+            <td>Break</td>
+            <td>Break</td>
+            <td>Shopping</td>
+        </tr>
+        <tr>
+            <td class="time">12:00 - 1:00</td>
+            <td rowspan="2">Lunch</td>
+            <td rowspan="2">Lunch</td>
+            <td rowspan="2">Lunch</td>
+            <td rowspan="2">Lunch</td>
+            <td rowspan="2">Lunch</td>
+            <td rowspan="2">Lunch</td>
+            <td rowspan="2">Lunch</td>
+        </tr>
+        <tr>
+            <td class="time">1:00 - 2:00</td>
+        </tr>
+        <tr>
+            <td class="time">2:00 - 3:00</td>
+            <td>Work</td>
+            <td>Work</td>
+            <td rowspan="2">Presentation Prep</td>
+            <td>Work</td>
+            <td>Work</td>
+            <td>Movie</td>
+            <td>Movie</td>
+        </tr>
+        <tr>
+            <td class="time">3:00 - 4:00</td>
+            <td>Work</td>
+            <td>Work</td>
+            <td>Work</td>
+            <td>Work</td>
+            <td>Social Time</td>
+            <td>Social Time</td>
+        </tr>
+        <tr>
+            <td class="time">4:00 - 5:00</td>
+            <td>Work</td>
+            <td>Work</td>
+            <td>Work</td>
+            <td>Work</td>
+            <td>Work</td>
+            <td>Dinner Prep</td>
+            <td>Dinner Prep</td>
+        </tr>
+        <tr>
+            <td class="time">5:00 - 6:00</td>
+            <td rowspan="2">Dinner</td>
+            <td rowspan="2">Dinner</td>
+            <td rowspan="2">Dinner</td>
+            <td rowspan="2">Dinner</td>
+            <td rowspan="2">Dinner</td>
+            <td rowspan="2">Dinner</td>
+            <td rowspan="2">Dinner</td>
+        </tr>
+        <tr>
+            <td class="time">6:00 - 7:00</td>
+        </tr>
+    </table>
+
+    <script>
+        // Make editable cells contenteditable
+        const table = document.getElementById('timetable');
+        const cells = table.querySelectorAll('td:not(.time)');
+        cells.forEach(cell => {
+            cell.contentEditable = 'true';
+            cell.classList.add('editable');
+        });
+
+        // Save button
+        document.getElementById('saveBtn').addEventListener('click', () => {
+            const tableHTML = table.innerHTML;
+            localStorage.setItem('timetable', tableHTML);
+            alert('Timetable saved!');
+        });
+
+        // Load button
+        document.getElementById('loadBtn').addEventListener('click', () => {
+            const savedHTML = localStorage.getItem('timetable');
+            if (savedHTML) {
+                table.innerHTML = savedHTML;
+                // Re-apply contenteditable after loading
+                const cells = table.querySelectorAll('td:not(.time)');
+                cells.forEach(cell => {
+                    cell.contentEditable = 'true';
+                    cell.classList.add('editable');
+                });
+                alert('Timetable loaded!');
+            } else {
+                alert('No saved timetable found.');
+            }
+        });
+
+        // Print button
+        document.getElementById('printBtn').addEventListener('click', () => {
+            window.print();
+        });
+    </script>
+</body>
+</html>

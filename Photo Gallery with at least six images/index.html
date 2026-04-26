@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <h1>Photo Gallery</h1>
+            <div class="header-controls">
+                <button class="btn-icon tooltip" id="helpBtn" data-tooltip="Keyboard Shortcuts" title="Keyboard Shortcuts">ℹ️</button>
+                <button class="btn-icon tooltip" id="darkModeToggle" data-tooltip="Toggle Dark Mode (D)" title="Toggle Dark Mode">🌙</button>
+                <button class="btn-icon tooltip" id="slideshowBtn" data-tooltip="Start Slideshow (S)" title="Start Slideshow">▶️</button>
+                <input type="text" id="searchInput" placeholder="Search images... (Press / to focus)" class="search-box" data-tooltip="Search by title or description">
+            </div>
+        </div>
+        
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+            <button class="filter-btn" data-filter="urban">Urban</button>
+            <button class="filter-btn" data-filter="adventure">Adventure</button>
+            <button class="filter-btn" data-filter="landscape">Landscape</button>
+        </div>
+
+        <div class="gallery-stats">
+            <span id="favoritesCount">❤️ 0</span>
+            <span id="imagesShown">Images: 0/8</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="gallery">
+            <div class="gallery-item" data-category="nature" data-title="Mountain Peak" data-description="A majestic mountain peak covered in snow">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop" alt="Mountain Peak">
+                <div class="overlay">
+                    <div class="overlay-text">Mountain Peak</div>
+                </div>
+                <button class="favorite-btn tooltip" data-tooltip="Add to favorites" title="Add to favorites">♡</button>
+            </div>
+
+            <div class="gallery-item" data-category="landscape" data-title="Ocean Waves" data-description="Serene ocean waves at sunset">
+                <img src="https://images.unsplash.com/photo-1469022563149-aa64dbd37c65?w=400&h=400&fit=crop" alt="Ocean Waves">
+                <div class="overlay">
+                    <div class="overlay-text">Ocean Waves</div>
+                </div>
+                <button class="favorite-btn tooltip" data-tooltip="Add to favorites" title="Add to favorites">♡</button>
+            </div>
+
+            <div class="gallery-item" data-category="nature" data-title="Forest Path" data-description="A peaceful walk through the forest">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop" alt="Forest Path">
+                <div class="overlay">
+                    <div class="overlay-text">Forest Path</div>
+                </div>
+                <button class="favorite-btn tooltip" data-tooltip="Add to favorites" title="Add to favorites">♡</button>
+            </div>
+
+            <div class="gallery-item" data-category="landscape" data-title="Desert Sunset" data-description="Golden desert landscape at sunset">
+                <img src="https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=400&h=400&fit=crop" alt="Desert Sunset">
+                <div class="overlay">
+                    <div class="overlay-text">Desert Sunset</div>
+                </div>
+                <button class="favorite-btn tooltip" data-tooltip="Add to favorites" title="Add to favorites">♡</button>
+            </div>
+
+            <div class="gallery-item" data-category="adventure" data-title="Northern Lights" data-description="Aurora borealis dancing across the sky">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop" alt="Northern Lights">
+                <div class="overlay">
+                    <div class="overlay-text">Northern Lights</div>
+                </div>
+                <button class="favorite-btn tooltip" data-tooltip="Add to favorites" title="Add to favorites">♡</button>
+            </div>
+
+            <div class="gallery-item" data-category="urban" data-title="City Lights" data-description="Urban skyline at night">
+                <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400&h=400&fit=crop" alt="City Lights">
+                <div class="overlay">
+                    <div class="overlay-text">City Lights</div>
+                </div>
+                <button class="favorite-btn tooltip" data-tooltip="Add to favorites" title="Add to favorites">♡</button>
+            </div>
+
+            <div class="gallery-item" data-category="nature" data-title="Autumn Trees" data-description="Colorful autumn foliage">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&h=400&fit=crop" alt="Autumn Trees">
+                <div class="overlay">
+                    <div class="overlay-text">Autumn Trees</div>
+                </div>
+                <button class="favorite-btn tooltip" data-tooltip="Add to favorites" title="Add to favorites">♡</button>
+            </div>
+
+            <div class="gallery-item" data-category="landscape" data-title="Beach Shoreline" data-description="Beautiful sandy beach coastline">
+                <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=400&h=400&fit=crop" alt="Beach Shoreline">
+                <div class="overlay">
+                    <div class="overlay-text">Beach Shoreline</div>
+                </div>
+                <button class="favorite-btn tooltip" data-tooltip="Add to favorites" title="Add to favorites">♡</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
